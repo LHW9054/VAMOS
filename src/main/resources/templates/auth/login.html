@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>로그인</title>
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR&display=swap" />
+</head>
+<body>
+  <div class="container-wrapper">
+    <div class="container">
+      <h1>VAMOS</h1>
+      <form id="login-form" th:action="@{/auth/login}" method="post">
+        <div class="form-group">
+          <input type="text" name="userId" placeholder="아이디" required />
+        </div>
+        <div class="form-group">
+          <input type="password" name="password" placeholder="비밀번호" required />
+        </div>
+        <div class="form-group">
+          <button type="submit" class="login-btn"><span>로그인</span></button>
+        </div>
+        <!-- 회원가입 / 아이디 찾기 버튼들 -->
+        <div class="link-buttons">
+          <a href="/signup">회원가입</a>
+          <a href="/auth/findmyinfo">ID/PW 찾기</a>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="background-blur"></div>
+</body>
+</html>

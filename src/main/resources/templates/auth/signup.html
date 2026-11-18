@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>회원가입</title>
+  <link rel="stylesheet" href="/css/common.css" />
+  <style>
+    .message { margin-top: 5px; margin-bottom: 5px; font-size: 0.9em;}
+    .success { color: green; }
+    .error { color: red; }
+	
+	button:disabled {
+	  background-color: gray;
+	  color: black;
+	  cursor: not-allowed;
+	}
+	button {
+	  background-color: #1e88e5;
+	  color: white;
+	  transition: background-color 0.3s;
+	}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>회원가입</h1>
+    <form id="signup-form" method="post" action="/auth/signup">
+		
+		<h5>이름</h5>
+      <div class="form-group">
+        <input type="text" id="userName" name="userName" placeholder="이름" required>
+      </div>
+	  
+	  <h5>아이디</h5>
+      <div class="form-group-row">
+        <input type="text" id="userId" name="userId" placeholder="아이디" class="input-2-3" required>
+        <button type="button" onclick="checkUsername()">중복확인</button>
+      </div>
+      <div id="userIdMessage" class="message"></div>
+	  
+	  <h5>패스워드</h5>
+      <div class="form-group-row">
+        <input type="password" id="password" placeholder="비밀번호" required>
+        <input type="password" id="confirmPassword" placeholder="비밀번호 확인" required>
+	      <input type="hidden" id="passwordHash" name="passwordHash">
+      </div>
+      <div id="passwordMessage" class="message"></div>
+	  
+	  <h5>전화번호</h5>
+      <div class="form-group-row">
+        <input type="text" id="phone1" maxlength="3" placeholder="000" required>
+        <input type="text" id="phone2" maxlength="4" placeholder="0000" required>
+        <input type="text" id="phone3" maxlength="4" placeholder="0000" required>
+	    <input type="hidden" id="phoneNumber" name="phoneNumber">
+      </div>
+	  
+	  <h5>이메일</h5>
+      <div class="form-group-row">
+        <input type="email" id="email" name="email" placeholder="이메일" class="input-2-3" required>
+        <button type="button" onclick="sendCode()">인증</button>
+      </div>
+      <div id="emailMessage" class="message"></div>
+      <div class="form-group">
+        <input type="text" id="emailCode" placeholder="인증번호 입력" />
+		<br>
+        <button type="button" onclick="verifyCode()">확인</button>
+      </div>
+
+      <div class="form-group">
+        <button type="submit" id="signupBtn" disabled>가입하기</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    let isUserIdValid = false;
+    let isPasswordMatch = false;
+    let isEmailVerified = false;
+
+    document.getElementById('confirmPassword').addEventListener('input', () => {
+      const pw = document.getElementById('password').value;
+      const cpw = document.getElementById('confirmPassword').value;
+      const msg = document.getElementById('passwordMessage');
+
+      if (pw && pw === cpw) {
+        msg.textContent = '비밀번호가 일치합니다.';
+        msg.className = 'message success';
+        isPasswordMatch = true;
+      } else {
+        msg.textContent = '비밀번호가 일치하지 않습니다.';
+        msg.className = 'message error';
+        isPasswordMatch = false;
+      }
+      toggleSignupButton();
+    });
+
+    function checkUsername() {
+      const userId = document.getElementById('userId').value;
+      fetch('/auth/check-username', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `userId=${encodeURIComponent(userId)}`
+      })
+      .then(res => res.text())
+      .then(data => {
+        const msg = document.getElementById('userIdMessage');
+        if (data === 'true') {
+          msg.textContent = '사용 가능한 아이디입니다.';
+          msg.className = 'message success';
+          isUserIdValid = true;
+        } else {
+          msg.textContent = '이미 사용 중인 아이디입니다.';
+          msg.className = 'message error';
+          isUserIdValid = false;
+        }
+        toggleSignupButton();
+      });
+    }
+
+    function sendCode() {
+      const email = document.getElementById('email').value;
+      fetch('/auth/send-email-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `email=${encodeURIComponent(email)}`
+      })
+      .then(() => {
+        document.getElementById('emailMessage').textContent = '인증코드가 전송되었습니다 (3분 유효)';
+      });
+    }
+
+	function verifyCode() {
+	  const code = document.getElementById('emailCode').value;
+	  fetch('/auth/verify-email-code', {
+	    method: 'POST',
+	    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+	    body: `code=${encodeURIComponent(code)}`
+	  })
+	  .then(res => res.text())
+	  .then(data => {
+	    const msg = document.getElementById('emailMessage');
+	    if (data === 'success') {
+	      msg.textContent = '인증 완료되었습니다.';
+	      msg.className = 'message success';
+	      isEmailVerified = true;
+	    } else {
+	      msg.textContent = '인증 실패 또는 시간 초과.';
+	      msg.className = 'message error';
+	      isEmailVerified = false;
+	    }
+	    toggleSignupButton();
+	  });
+	}
+
+
+    function toggleSignupButton() {
+      const name = document.getElementById('userName').value.trim();
+      const phone1 = document.getElementById('phone1').value;
+      const phone2 = document.getElementById('phone2').value;
+      const phone3 = document.getElementById('phone3').value;
+
+      const allFilled = name && phone1 && phone2 && phone3;
+      const canSubmit = allFilled && isUserIdValid && isPasswordMatch && isEmailVerified;
+
+      const btn = document.getElementById('signupBtn');
+      btn.disabled = !canSubmit;
+      btn.style.backgroundColor = canSubmit ? 'blue' : 'gray';
+      btn.style.color = canSubmit ? 'white' : 'black';
+
+      if (isPasswordMatch) {
+        document.getElementById('passwordHash').value = document.getElementById('password').value;
+      }
+      document.getElementById('phoneNumber').value = phone1 + phone2 + phone3;
+    }
+
+    document.getElementById('signup-form').addEventListener('submit', function (e) {
+      const name = document.getElementById('userName').value.trim();
+      const phone1 = document.getElementById('phone1').value;
+      const phone2 = document.getElementById('phone2').value;
+      const phone3 = document.getElementById('phone3').value;
+
+      if (!name) {
+        alert('이름을 입력해주세요.');
+        e.preventDefault();
+        return;
+      }
+      if (!isUserIdValid) {
+        alert('아이디 중복확인을 해주세요.');
+        e.preventDefault();
+        return;
+      }
+      if (!isPasswordMatch) {
+        alert('비밀번호가 일치하지 않습니다.');
+        e.preventDefault();
+        return;
+      }
+      if (!isEmailVerified) {
+        alert('이메일 인증을 완료해주세요.');
+        e.preventDefault();
+        return;
+      }
+      if (!(phone1 && phone2 && phone3)) {
+        alert('전화번호를 모두 입력해주세요.');
+        e.preventDefault();
+        return;
+      }
+    });
+	
+	const params = new URLSearchParams(window.location.search);
+		if (params.get("success") === "true") {
+	        alert("회원가입이 완료되었습니다!");
+	   	}
+
+  </script>
+
+</body>
+</html>

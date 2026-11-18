@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>La Liga 메인 페이지</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <style>
+        .standings-container {
+            max-width: 900px;
+            margin: 50px auto;
+            background-color: #f4f4f4;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #aaa;
+        }
+        .standings-container h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+        table th, table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        table th {
+            background-color: #333;
+            color: #fff;
+        }
+        tr:hover {
+            background-color: #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="standings-container">
+        <h2>🏆 현재 라리가 순위</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>순위</th>
+                    <th>팀명</th>
+                    <th>경기수</th>
+                    <th>승</th>
+                    <th>무</th>
+                    <th>패</th>
+                    <th>득점</th>
+                    <th>실점</th>
+                    <th>득실차</th>
+                    <th>승점</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="team, iterStat : ${standings}">
+                    <td th:text="${iterStat.count}"></td>
+                    <td th:text="${team.teamName}"></td>
+                    <td th:text="${team.played}"></td>
+                    <td th:text="${team.wins}"></td>
+                    <td th:text="${team.draws}"></td>
+                    <td th:text="${team.losses}"></td>
+                    <td th:text="${team.goalsFor}"></td>
+                    <td th:text="${team.goalsAgainst}"></td>
+                    <td th:text="${team.goalDiff}"></td>
+                    <td th:text="${team.points}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# application-local.properties 로 복사한 뒤 값을 채우세요
+spring.datasource.password=
+spring.mail.password=
+mail.pw=
+spring.mail.username=
+mail.id=
