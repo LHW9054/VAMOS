@@ -90,9 +90,6 @@ public class UserService {
     
     public boolean checkPassword(String rawPassword, String storedHash, String storedSalt) {
         System.out.println("[UserService] checkPassword 호출");
-        System.out.println(" ├ rawPassword : " + rawPassword);
-        System.out.println(" ├ storedSalt  : " + storedSalt);
-        System.out.println(" └ storedHash  : " + storedHash);
 
         boolean result = hashComponent.verifyPassword(rawPassword, storedSalt, storedHash);
 

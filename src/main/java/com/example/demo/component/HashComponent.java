@@ -35,8 +35,6 @@ public class HashComponent {
     public boolean verifyPassword(String rawPassword, String salt, String expectedHash) {
     	String actualHash = getHash(rawPassword, salt);
         System.out.println("[HashComponent] 비밀번호 검증 시작");
-        System.out.println(" ├ 생성된 해시   : " + actualHash);
-        System.out.println(" └ 기대되는 해시 : " + expectedHash);
         
         return actualHash != null && actualHash.equals(expectedHash);
     }

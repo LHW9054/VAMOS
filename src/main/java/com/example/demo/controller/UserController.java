@@ -25,7 +25,7 @@ public class UserController {
 
     @PostMapping("/auth/login")
     public String doLogin(@RequestParam String userId, @RequestParam String password, HttpSession session) {
-    	System.out.println("[UserController] 로그인 요청됨 - 입력 userId: " + userId + ", 입력 password: " + password);
+    	System.out.println("[UserController] 로그인 요청됨 - 입력 userId: " + userId);
 
     	User user = userService.login(userId, password);
         if (user == null) {
@@ -33,9 +33,7 @@ public class UserController {
             return "redirect:/login";
         }
         System.out.println("[UserController] 로그인 성공");
-        System.out.println(" ├ userId        : " + user.getUserId());
-        System.out.println(" ├ passwordHash  : " + user.getPasswordHash());
-        System.out.println(" └ passwordSalt  : " + user.getPasswordSalt());
+        System.out.println(" └ userId        : " + user.getUserId());
         session.setAttribute("loginUser", user);
         return "/main/main"; // 로그인 성공 시 메인 페이지로 이동
     }
