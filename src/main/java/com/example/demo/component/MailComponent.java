@@ -6,7 +6,6 @@ import java.util.Properties;
 import java.util.Random;
 import java.util.Scanner;
 
-import javax.annotation.PostConstruct;
 import javax.mail.Authenticator;
 import javax.mail.Message;
 import javax.mail.MessagingException;
@@ -49,25 +48,16 @@ public class MailComponent {
         props.put("mail.smtp.ssl.trust", host);
     }
     
-    @PostConstruct
-    public void checkMailConfig() {
-        System.out.println("✅ 메일 ID: " + serverID);
-        System.out.println("✅ 메일 PW: " + serverPW);
-    }
-
 
     public int sendMimeMessage(HashMap<String, String> param) {
     	System.out.println(">> [DEBUG] sendMimeMessage called");
         Session mailSession = Session.getDefaultInstance(props, new Authenticator() {
             @Override
             protected PasswordAuthentication getPasswordAuthentication() {
-                System.out.println(">> serverID: " + serverID);
-                System.out.println(">> serverPW: " + serverPW);
                 return new PasswordAuthentication(serverID, serverPW);
             }
         });
 
-        mailSession.setDebug(true);
 
         try {
             Message message = new MimeMessage(mailSession);
@@ -79,7 +69,6 @@ public class MailComponent {
             }
             sc.close();
             message.setFrom(new InternetAddress(serverID));
-            System.out.println("MailComponent serverID : " + serverID);
             message.setRecipient(Message.RecipientType.TO, new InternetAddress(param.get("receiver")));
             message.setSubject(param.get("subject"));
             message.setContent(String.format(tag, param.get("content")), "text/html; charset=utf-8");
@@ -110,7 +99,6 @@ public class MailComponent {
             }
         });
 
-        mailSession.setDebug(true);
 
         try {
             Message message = new MimeMessage(mailSession);

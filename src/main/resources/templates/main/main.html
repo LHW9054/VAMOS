@@ -2,8 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>La Liga 메인 페이지</title>
-    <link rel="stylesheet" href="/css/style.css" />
-    <style>
+        <style>
         .standings-container {
             max-width: 900px;
             margin: 50px auto;
@@ -37,7 +36,7 @@
 </head>
 <body>
     <div class="standings-container">
-        <h2>🏆 현재 라리가 순위</h2>
+        <h2>라리가 순위</h2>
         <table>
             <thead>
                 <tr>
@@ -54,6 +53,7 @@
                 </tr>
             </thead>
             <tbody>
+                <tr th:if="${#lists.isEmpty(standings)}"><td colspan="10">등록된 순위 데이터가 없습니다.</td></tr>
                 <tr th:each="team, iterStat : ${standings}">
                     <td th:text="${iterStat.count}"></td>
                     <td th:text="${team.teamName}"></td>

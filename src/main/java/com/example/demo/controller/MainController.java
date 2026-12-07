@@ -21,6 +21,6 @@ public class MainController {
         model.addAttribute("user", user);
         // 여기서 이후에 user.getFavoriteTeam()으로 팀 데이터 가져올 수 있음
 
-        return "main";
+        return "main/main";
     }
 }

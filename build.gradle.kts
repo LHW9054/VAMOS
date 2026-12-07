@@ -24,7 +24,8 @@ dependencies {
     implementation("com.fasterxml.jackson.core:jackson-databind")
     implementation("org.springframework:spring-web")
 
-    implementation(files("libs/ojdbc8.jar"))
+    runtimeOnly("com.oracle.database.jdbc:ojdbc8:21.9.0.0")
+    runtimeOnly("com.h2database:h2")
 
     implementation("org.projectlombok:lombok")
     annotationProcessor("org.projectlombok:lombok")

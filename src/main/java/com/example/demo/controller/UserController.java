@@ -35,7 +35,7 @@ public class UserController {
         System.out.println("[UserController] 로그인 성공");
         System.out.println(" └ userId        : " + user.getUserId());
         session.setAttribute("loginUser", user);
-        return "/main/main"; // 로그인 성공 시 메인 페이지로 이동
+        return "redirect:/main"; // 로그인 성공 시 메인 페이지로 이동
     }
 
     @GetMapping("/logout")
@@ -83,7 +83,6 @@ public class UserController {
     @ResponseBody
     public String verifyEmailCode(@RequestParam String code, HttpSession session) {
         String savedCode = (String) session.getAttribute("emailCode");
-        System.out.println("세션 인증코드: " + savedCode + " / 입력 코드: " + code);
         return (savedCode != null && savedCode.equals(code)) ? "success" : "fail";
     }
 
