@@ -8,6 +8,7 @@
 
 | | |
 |---|---|
+| **練習した技術** | Spring Boot と JPA、メール認証、Service の分離 |
 | **期間** | 2025.04 〜 2025.05 |
 | **人数** | 1名 |
 | **技術** | Java 17, Spring Boot 2.7, JPA, Thymeleaf, Oracle |
@@ -57,6 +58,7 @@ http://localhost:8080/login を開きます。`demo` は H2 を使うため Orac
 
 | | |
 |---|---|
+| **연습한 기술** | Spring Boot와 JPA, 이메일 인증, Service 분리 |
 | **기간** | 2025.04 ~ 2025.05 |
 | **인원** | 1명 |
 | **기술** | Java 17, Spring Boot 2.7, JPA, Thymeleaf, Oracle |
